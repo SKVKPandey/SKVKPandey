@@ -33,8 +33,8 @@
 <style>.axis { stroke: #d0d7de; } .big { fill: #1f2328; font: 600 32px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; } .bar-v { transform-box: fill-box; transform-origin: center bottom; animation: rise 1s cubic-bezier(.2,.8,.2,1) both; } @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } } @media (prefers-color-scheme: dark) { .big { fill: #e6edf3; } .axis { stroke: #30363d; } } @media (prefers-reduced-motion: reduce) { .bar-v { animation: none; } }</style>
 <rect class="bg" x="0.5" y="0.5" width="839" height="299" rx="10"/>
 <text class="t1" x="24" y="38">Contributions on GitHub, month by month</text>
-<g class="fade" style="animation-delay:0.20s"><text class="big" x="24" y="100">299</text><text class="mut" x="24" y="118">in the last 12 months</text></g>
-<g class="fade" style="animation-delay:0.55s"><text class="big" x="24" y="166">114</text><text class="mut" x="24" y="184">in the last 30 days</text></g>
+<g class="fade" style="animation-delay:0.20s"><text class="big" x="24" y="100">300</text><text class="mut" x="24" y="118">in the last 12 months</text></g>
+<g class="fade" style="animation-delay:0.55s"><text class="big" x="24" y="166">115</text><text class="mut" x="24" y="184">in the last 30 days</text></g>
 <g class="fade" style="animation-delay:0.90s"><text class="big" x="24" y="232">118</text><text class="mut" x="24" y="250">in Nov 2026, the busiest month</text></g>
 <line class="axis" x1="300" y1="234" x2="810" y2="234"/>
 <rect class="bar bar-v" style="animation-delay:0.30s" x="307.5" y="220.4" width="24.3" height="13.6" rx="4"/>
@@ -73,8 +73,8 @@
 <rect class="add bar-v" style="animation-delay:1.62s" x="739.0" y="74.0" width="24.3" height="160.0" rx="4"/>
 <text class="num fade" style="animation-delay:2.22s" x="751.2" y="68.0" text-anchor="middle">118</text>
 <text class="mut" x="751.2" y="252" text-anchor="middle">Nov</text>
-<rect class="bar bar-v" style="animation-delay:1.74s" x="778.2" y="228.6" width="24.3" height="5.4" rx="4"/>
-<text class="num fade" style="animation-delay:2.34s" x="790.4" y="222.6" text-anchor="middle">4</text>
+<rect class="bar bar-v" style="animation-delay:1.74s" x="778.2" y="227.2" width="24.3" height="6.8" rx="4"/>
+<text class="num fade" style="animation-delay:2.34s" x="790.4" y="221.2" text-anchor="middle">5</text>
 <text class="mut" x="790.4" y="252" text-anchor="middle">Dec</text>
 <text class="mut" x="810" y="284" text-anchor="end">Public contribution calendar, Dec 2026 so far · updated 2026-12-02</text>
 </svg>
