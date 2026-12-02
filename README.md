@@ -66,7 +66,7 @@ flowchart LR
 ### 📊 Activity
 
 <p align="center">
-  <img src="assets/activity.svg" alt="My GitHub contributions per month over the last year" width="100%"/>
+  <img src="assets/contribution-map.svg" alt="My contribution map for the last 12 months, with public and private repositories and contributions" width="100%"/>
 </p>
 
 <p align="center">
