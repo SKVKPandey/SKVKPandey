@@ -1,0 +1,8 @@
+{
+  "generated": "2026-12-02",
+  "prs": [
+    {"number": 7092, "ticket": "FINERACT-3270", "title": "Migrate retrieveOneTemplate in EmailCampaignReadPlatformServiceImpl to QueryDSL", "additions": 101, "deletions": 115, "files": 2, "created": "2026-11-28T12:21:23Z", "merged": "2026-11-29T15:11:41Z", "state": "merged"},
+    {"number": 7119, "ticket": "FINERACT-3281", "title": "Migrate retrieveOne in SmsCampaignReadPlatformServiceImpl to QueryDSL", "additions": 240, "deletions": 8, "files": 2, "created": "2026-12-01T05:54:46Z", "merged": "2026-12-02T07:02:21Z", "state": "merged"}
+  ],
+  "languages": {"Python": 12, "HTML": 9, "CSS": 3, "JavaScript": 3, "C": 1, "Java": 1, "Jupyter Notebook": 1}
+}

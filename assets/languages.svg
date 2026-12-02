@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-label="Public repositories by main language">
+
+<style>
+  .bg { fill: #ffffff; stroke: #d0d7de; }
+  .t1 { fill: #1f2328; font: 600 18px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .t2 { fill: #1f2328; font: 500 13px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mut { fill: #59636e; font: 400 12px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .num { fill: #1f2328; font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .add { fill: #1a7f37; }
+  .del { fill: #cf222e; }
+  .bar { fill: #0969da; }
+  .track { fill: #eff2f5; }
+  .pill-m { fill: #8250df; }
+  .pill-o { fill: #1a7f37; }
+  .num-in { fill: #ffffff; font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .pill-t { fill: #ffffff; font: 600 11px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #30363d; }
+    .t1, .t2, .num { fill: #e6edf3; }
+    .mut { fill: #9198a1; }
+    .add { fill: #3fb950; }
+    .del { fill: #f85149; }
+    .bar { fill: #4493f8; }
+    .track { fill: #21262d; }
+  }
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.2s ease-out both; }
+  .fade { animation: fade 0.8s ease-out both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .grow, .fade { animation: none; } }
+</style>
+
+<rect class="bg" x="0.5" y="0.5" width="839" height="299" rx="10"/>
+<text class="t1" x="24" y="38">Public repositories by main language</text>
+<text class="mut" x="24" y="60">30 original public repos, forks left out</text>
+<text class="t2" x="24" y="90">Python</text>
+<rect class="track" x="180" y="79" width="560" height="14" rx="7"/>
+<rect class="bar grow" style="animation-delay:0.00s" x="180" y="79" width="560.0" height="14" rx="7"/>
+<text class="num-in fade" style="animation-delay:0.60s" x="714.0" y="90">12</text>
+<text class="t2" x="24" y="120">HTML</text>
+<rect class="track" x="180" y="109" width="560" height="14" rx="7"/>
+<rect class="bar grow" style="animation-delay:0.10s" x="180" y="109" width="420.0" height="14" rx="7"/>
+<text class="num fade" style="animation-delay:0.70s" x="608.0" y="120">9</text>
+<text class="t2" x="24" y="150">CSS</text>
+<rect class="track" x="180" y="139" width="560" height="14" rx="7"/>
+<rect class="bar grow" style="animation-delay:0.20s" x="180" y="139" width="140.0" height="14" rx="7"/>
+<text class="num fade" style="animation-delay:0.80s" x="328.0" y="150">3</text>
+<text class="t2" x="24" y="180">JavaScript</text>
+<rect class="track" x="180" y="169" width="560" height="14" rx="7"/>
+<rect class="bar grow" style="animation-delay:0.30s" x="180" y="169" width="140.0" height="14" rx="7"/>
+<text class="num fade" style="animation-delay:0.90s" x="328.0" y="180">3</text>
+<text class="t2" x="24" y="210">C</text>
+<rect class="track" x="180" y="199" width="560" height="14" rx="7"/>
+<rect class="bar grow" style="animation-delay:0.40s" x="180" y="199" width="46.7" height="14" rx="7"/>
+<text class="num fade" style="animation-delay:1.00s" x="234.7" y="210">1</text>
+<text class="t2" x="24" y="240">Java</text>
+<rect class="track" x="180" y="229" width="560" height="14" rx="7"/>
+<rect class="bar grow" style="animation-delay:0.50s" x="180" y="229" width="46.7" height="14" rx="7"/>
+<text class="num fade" style="animation-delay:1.10s" x="234.7" y="240">1</text>
+<text class="t2" x="24" y="270">Jupyter Notebook</text>
+<rect class="track" x="180" y="259" width="560" height="14" rx="7"/>
+<rect class="bar grow" style="animation-delay:0.60s" x="180" y="259" width="46.7" height="14" rx="7"/>
+<text class="num fade" style="animation-delay:1.20s" x="234.7" y="270">1</text>
+</svg>

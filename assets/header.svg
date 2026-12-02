@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="150" viewBox="0 0 840 150" role="img" aria-label="Shashank: founder, full-stack developer, Apache Fineract contributor">
+<style>
+  .name { fill: #1f2328; font: 700 40px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .line { fill: #59636e; font: 500 18px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; opacity: 0; animation: cycle 16s infinite; }
+  .dot { fill: #0969da; animation: pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .rule { stroke: #0969da; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw 1.4s ease-out forwards; }
+  .l2 { animation-delay: 4s; } .l3 { animation-delay: 8s; } .l4 { animation-delay: 12s; }
+  @keyframes cycle { 0% { opacity: 0; transform: translateY(6px); } 4% { opacity: 1; transform: translateY(0); } 22% { opacity: 1; } 26% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-color-scheme: dark) {
+    .name { fill: #e6edf3; } .line { fill: #9198a1; } .dot { fill: #4493f8; } .rule { stroke: #4493f8; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .line, .dot, .rule { animation: none; } .rule { stroke-dashoffset: 0; } .l1 { opacity: 1; }
+  }
+</style>
+<text class="name" x="420" y="62" text-anchor="middle">Hi, I'm Shashank</text>
+<line class="rule" x1="310" y1="80" x2="530" y2="80"/>
+<circle class="dot" cx="544" cy="80" r="4"/>
+<text class="line l1" x="420" y="119" text-anchor="middle">Building SaaS products, web platforms and applied AI</text>
+<text class="line l2" x="420" y="119" text-anchor="middle">Contributing to Apache Fineract (Java, QueryDSL)</text>
+<text class="line l3" x="420" y="119" text-anchor="middle">Founder, AnsatzAlgo Technologies · Anzato · Viewlo</text>
+<text class="line l4" x="420" y="119" text-anchor="middle">BS in Data Science, IIT Madras</text>
+</svg>

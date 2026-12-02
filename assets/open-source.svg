@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="224" viewBox="0 0 840 224" role="img" aria-label="Pull requests by Shashank to Apache Fineract">
+
+<style>
+  .bg { fill: #ffffff; stroke: #d0d7de; }
+  .t1 { fill: #1f2328; font: 600 18px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .t2 { fill: #1f2328; font: 500 13px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mut { fill: #59636e; font: 400 12px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .num { fill: #1f2328; font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .add { fill: #1a7f37; }
+  .del { fill: #cf222e; }
+  .bar { fill: #0969da; }
+  .track { fill: #eff2f5; }
+  .pill-m { fill: #8250df; }
+  .pill-o { fill: #1a7f37; }
+  .num-in { fill: #ffffff; font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .pill-t { fill: #ffffff; font: 600 11px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #30363d; }
+    .t1, .t2, .num { fill: #e6edf3; }
+    .mut { fill: #9198a1; }
+    .add { fill: #3fb950; }
+    .del { fill: #f85149; }
+    .bar { fill: #4493f8; }
+    .track { fill: #21262d; }
+  }
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.2s ease-out both; }
+  .fade { animation: fade 0.8s ease-out both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .grow, .fade { animation: none; } }
+</style>
+
+<rect class="bg" x="0.5" y="0.5" width="839" height="223" rx="10"/>
+<text class="t1" x="24" y="38">Apache Fineract · type-safe SQL migration (FSIP-6)</text>
+<text class="mut" x="24" y="62">2 pull requests · 2 merged · lines added and removed per PR</text>
+<g class="fade" style="animation-delay:0.00s">
+<text class="num" x="24" y="107">#7092</text>
+<text class="t2" x="86" y="107">FINERACT-3270</text>
+<text class="mut" x="86" y="125">Migrate retrieveOneTemplate in EmailCampaignReadPlatformS…</text>
+<rect class="track" x="520" y="98" width="200" height="10" rx="5"/>
+<rect class="add grow" style="animation-delay:0.20s" x="520" y="98" width="81.5" height="10" rx="5"/>
+<rect class="del grow" style="animation-delay:0.50s" x="601.5" y="98" width="92.7" height="10" rx="5"/>
+<text class="mut" x="520" y="125">+101 / −115 · merged in 27 h</text>
+<rect class="pill-m" x="748" y="94" width="68" height="20" rx="10"/>
+<text class="pill-t" x="782" y="108" text-anchor="middle">Merged</text>
+</g>
+<g class="fade" style="animation-delay:0.15s">
+<text class="num" x="24" y="153">#7119</text>
+<text class="t2" x="86" y="153">FINERACT-3281</text>
+<text class="mut" x="86" y="171">Migrate retrieveOne in SmsCampaignReadPlatformServiceImpl…</text>
+<rect class="track" x="520" y="144" width="200" height="10" rx="5"/>
+<rect class="add grow" style="animation-delay:0.35s" x="520" y="144" width="193.5" height="10" rx="5"/>
+<rect class="del grow" style="animation-delay:0.65s" x="713.5" y="144" width="6.5" height="10" rx="5"/>
+<text class="mut" x="520" y="171">+240 / −8 · merged in 25 h</text>
+<rect class="pill-m" x="748" y="140" width="68" height="20" rx="10"/>
+<text class="pill-t" x="782" y="154" text-anchor="middle">Merged</text>
+</g>
+<text class="mut" x="24" y="208">Updated 2026-12-02 from the GitHub API</text>
+</svg>
