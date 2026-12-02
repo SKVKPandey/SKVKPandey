@@ -83,7 +83,57 @@ def fetch_live():
             continue
         k = r["language"] or "Other"
         langs[k] = langs.get(k, 0) + 1
-    return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "prs": prs, "languages": langs, "contributions": fetch_contributions()}
+    try:
+        split = fetch_split()
+    except Exception as e:  # keep the other cards working if GraphQL is unavailable
+        print("split failed:", e)
+        split = None
+    return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "prs": prs, "languages": langs, "contributions": fetch_contributions(), "split": split}
+
+
+def graphql(query, token):
+    req = urllib.request.Request("https://api.github.com/graphql", data=json.dumps({"query": query}).encode(),
+                                 headers={"Authorization": "Bearer " + token, "User-Agent": USER, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        out = json.load(r)
+    if out.get("errors"):
+        raise RuntimeError(out["errors"])
+    return out["data"]
+
+
+def fetch_split():
+    """Public and private numbers. PROFILE_TOKEN (Shashank's own read-only token) sees private repos;
+    without it, private repo count comes from data/repo_counts.json and private contributions
+    are the ones GitHub reports as restricted."""
+    counts_path = os.path.join(os.path.dirname(__file__), "..", "data", "repo_counts.json")
+    manual = json.load(open(counts_path)) if os.path.exists(counts_path) else {}
+    own = os.environ.get("PROFILE_TOKEN")
+    token = own or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        return None
+    q = """query { user(login: "%s") {
+      pub: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
+      priv: repositories(ownerAffiliations: OWNER, privacy: PRIVATE) { totalCount }
+      contributionsCollection { restrictedContributionsCount contributionCalendar { totalContributions }
+        commitContributionsByRepository(maxRepositories: 100) { repository { isPrivate } contributions { totalCount } } } } }""" % USER
+    u = graphql(q, token)["user"]
+    cc = u["contributionsCollection"]
+    total = cc["contributionCalendar"]["totalContributions"]
+    restricted = cc["restrictedContributionsCount"]
+    private_commits = sum(r["contributions"]["totalCount"] for r in cc["commitContributionsByRepository"] if r["repository"]["isPrivate"])
+    private = restricted if not own else private_commits + restricted
+    forks = sum(1 for r in api(f"users/{USER}/repos?per_page=100&type=owner") if r["fork"] and not r["private"])
+    split = {
+        "public_repos": u["pub"]["totalCount"],
+        "public_forks": forks,
+        "private_repos": u["priv"]["totalCount"] if own else manual.get("private_repos", 0),
+        "contrib_total": total,
+        "contrib_private": private,
+        "contrib_public": total - private,
+        "source": "own token" if own else "workflow token",
+    }
+    print("split:", json.dumps(split))
+    return split
 
 
 def fetch_contributions():
@@ -102,19 +152,21 @@ def fetch_contributions():
             continue
         tip = tips.get(tid.group(1), "")
         n = re.match(r"(\d+|No) contribution", tip)
-        days.append((date.group(1), 0 if not n or n.group(1) == "No" else int(n.group(1))))
+        lvl = re.search(r'data-level="(\d)"', tag)
+        days.append((date.group(1), 0 if not n or n.group(1) == "No" else int(n.group(1)), int(lvl.group(1)) if lvl else None))
     days.sort()
     if not days:
         raise RuntimeError("contribution calendar not found")
     last = datetime.fromisoformat(days[-1][0])
     months = {}
-    for d, c in days:
+    for d, c, _ in days:
         months[d[:7]] = months.get(d[:7], 0) + c
     keys = sorted(months)[-13:]
     return {
-        "total": sum(c for _, c in days),
-        "last30": sum(c for d, c in days if (last - datetime.fromisoformat(d)).days < 30),
+        "total": sum(c for _, c, _ in days),
+        "last30": sum(c for d, c, _ in days if (last - datetime.fromisoformat(d)).days < 30),
         "months": [[k, months[k]] for k in keys],
+        "days": [list(x) for x in days],
     }
 
 
@@ -222,6 +274,93 @@ def activity_svg(data):
     return "\n".join(parts)
 
 
+def map_svg(data):
+    days = data["contributions"].get("days") or []
+    split = data.get("split")
+    if not days:
+        return None
+    counts = [c for _, c, _ in days if c]
+    qs = sorted(counts)
+    def level(c, l):
+        if l is not None:
+            return l
+        if not c:
+            return 0
+        r = qs.index(c) / max(1, len(qs) - 1)
+        return 1 + min(3, int(r * 4))
+    first = datetime.fromisoformat(days[0][0])
+    offset = (first.weekday() + 1) % 7  # GitHub weeks start on Sunday
+    w = 840
+    x0, y0, cell, gap = 56, 72, 11, 3
+    step = cell + gap
+    grid_h = 7 * step
+    h = y0 + grid_h + (178 if split else 40)
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Contribution map for the last 12 months, with public and private repositories and contributions">', STYLE,
+             """<style>
+  .l0 { fill: #ebedf0; } .l1 { fill: #9be9a8; } .l2 { fill: #40c463; } .l3 { fill: #30a14e; } .l4 { fill: #216e39; }
+  .pub { fill: #0969da; } .prv { fill: #8250df; }
+  .big2 { fill: #1f2328; font: 600 20px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .c { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.2,.9,.3,1.3) both; }
+  @keyframes pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+  @media (prefers-color-scheme: dark) {
+    .l0 { fill: #161b22; } .l1 { fill: #0e4429; } .l2 { fill: #006d32; } .l3 { fill: #26a641; } .l4 { fill: #39d353; }
+    .pub { fill: #4493f8; } .prv { fill: #a371f7; } .big2 { fill: #e6edf3; }
+  }
+  @media (prefers-reduced-motion: reduce) { .c { animation: none; } }
+</style>""",
+             f'<rect class="bg" x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="10"/>',
+             f'<text class="t1" x="24" y="38">{data["contributions"]["total"]:,} contributions in the last 12 months</text>']
+    # legend
+    lx = w - 24 - 5 * 14 - 70
+    parts.append(f'<text class="mut" x="{lx}" y="38">Less</text>')
+    for i in range(5):
+        parts.append(f'<rect class="l{i}" x="{lx + 32 + i * 14}" y="28" width="{cell}" height="{cell}" rx="2"/>')
+    parts.append(f'<text class="mut" x="{lx + 32 + 5 * 14 + 4}" y="38">More</text>')
+    # weekday labels
+    for r, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        parts.append(f'<text class="mut" x="24" y="{y0 + r * step + 9}">{name}</text>')
+    seen = set()
+    for i, (d, c, l) in enumerate(days):
+        k = i + offset
+        col, row = k // 7, k % 7
+        x, y = x0 + col * step, y0 + row * step
+        dt = datetime.fromisoformat(d)
+        if dt.day <= 7 and row == 0 or (dt.day == 1):
+            mkey = d[:7]
+            if mkey not in seen and col < 52:
+                seen.add(mkey)
+                parts.append(f'<text class="mut" x="{x}" y="{y0 - 8}">{dt.strftime("%b")}</text>')
+        delay = col * 0.035 + row * 0.01
+        parts.append(f'<rect class="c l{level(c, l)}" style="animation-delay:{delay:.2f}s" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2"><title>{c} on {d}</title></rect>')
+    if split:
+        ctot = data["contributions"]["total"]
+        cprv = min(split["contrib_private"], ctot)
+        cpub = ctot - cprv
+        rows = [
+            ("Repositories", split["public_repos"], split["private_repos"], f'{split["public_repos"]} public ({split.get("public_forks", 0)} forks) · {split["private_repos"]} private'),
+            ("Contributions, 12 months", cpub, cprv, f'{cpub:,} public · {cprv:,} private'),
+        ]
+        by = y0 + grid_h + 34
+        bx, bw = 250, 450
+        for j, (label, pub, prv, text) in enumerate(rows):
+            y = by + j * 52
+            tot = max(1, pub + prv)
+            pw = bw * pub / tot
+            d = 2.0 + j * 0.4
+            parts.append(f'<text class="t2" x="24" y="{y + 12}">{label}</text>')
+            parts.append(f'<text class="big2 fade" style="animation-delay:{d:.2f}s" x="24" y="{y + 36}">{pub + prv:,}</text>')
+            parts.append(f'<rect class="track" x="{bx}" y="{y}" width="{bw}" height="16" rx="8"/>')
+            parts.append(f'<rect class="pub grow" style="animation-delay:{d:.2f}s" x="{bx}" y="{y}" width="{pw:.1f}" height="16" rx="8"/>')
+            parts.append(f'<rect class="prv grow" style="animation-delay:{d + 0.5:.2f}s" x="{bx + pw:.1f}" y="{y}" width="{bw - pw:.1f}" height="16" rx="8"/>')
+            parts.append(f'<text class="mut fade" style="animation-delay:{d + 0.8:.2f}s" x="{bx}" y="{y + 34}">{text}</text>')
+            parts.append(f'<text class="num fade" style="animation-delay:{d + 0.8:.2f}s" x="{bx + bw + 10}" y="{y + 13}">{round(100 * pub / tot)}% public</text>')
+        parts.append(f'<text class="mut" x="24" y="{h - 16}">Private repos hold client, company and coursework code · updated {data["generated"]}</text>')
+    else:
+        parts.append(f'<text class="mut" x="24" y="{h - 16}">Public contribution calendar · updated {data["generated"]}</text>')
+    parts.append('</svg>')
+    return "\n".join(parts)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--snapshot")
@@ -234,7 +373,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     cards = [("open-source.svg", open_source_svg(data)), ("languages.svg", languages_svg(data))]
     if data.get("contributions"):
-        cards.append(("activity.svg", activity_svg(data)))
+        m = map_svg(data)
+        if m:
+            cards.append(("contribution-map.svg", m))
     for name, svg in cards:
         path = os.path.join(OUT, name)
         old = open(path).read() if os.path.exists(path) else None
