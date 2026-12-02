@@ -19,6 +19,7 @@ jobs:
       - name: Build SVG cards from the GitHub API
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
         run: python scripts/build_assets.py
       - name: Commit only if a card changed
         run: |

@@ -83,7 +83,55 @@ def fetch_live():
             continue
         k = r["language"] or "Other"
         langs[k] = langs.get(k, 0) + 1
-    return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "prs": prs, "languages": langs, "contributions": fetch_contributions()}
+    try:
+        split = fetch_split()
+    except Exception as e:  # keep the other cards working if GraphQL is unavailable
+        print("split failed:", e)
+        split = None
+    return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "prs": prs, "languages": langs, "contributions": fetch_contributions(), "split": split}
+
+
+def graphql(query, token):
+    req = urllib.request.Request("https://api.github.com/graphql", data=json.dumps({"query": query}).encode(),
+                                 headers={"Authorization": "Bearer " + token, "User-Agent": USER, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        out = json.load(r)
+    if out.get("errors"):
+        raise RuntimeError(out["errors"])
+    return out["data"]
+
+
+def fetch_split():
+    """Public and private numbers. PROFILE_TOKEN (Shashank's own read-only token) sees private repos;
+    without it, private repo count comes from data/repo_counts.json and private contributions
+    are the ones GitHub reports as restricted."""
+    counts_path = os.path.join(os.path.dirname(__file__), "..", "data", "repo_counts.json")
+    manual = json.load(open(counts_path)) if os.path.exists(counts_path) else {}
+    own = os.environ.get("PROFILE_TOKEN")
+    token = own or os.environ.get("GITHUB_TOKEN")
+    if not token:
+        return None
+    q = """query { user(login: "%s") {
+      pub: repositories(ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
+      priv: repositories(ownerAffiliations: OWNER, privacy: PRIVATE) { totalCount }
+      contributionsCollection { restrictedContributionsCount contributionCalendar { totalContributions }
+        commitContributionsByRepository(maxRepositories: 100) { repository { isPrivate } contributions { totalCount } } } } }""" % USER
+    u = graphql(q, token)["user"]
+    cc = u["contributionsCollection"]
+    total = cc["contributionCalendar"]["totalContributions"]
+    restricted = cc["restrictedContributionsCount"]
+    private_commits = sum(r["contributions"]["totalCount"] for r in cc["commitContributionsByRepository"] if r["repository"]["isPrivate"])
+    private = restricted if not own else private_commits + restricted
+    split = {
+        "public_repos": u["pub"]["totalCount"],
+        "private_repos": u["priv"]["totalCount"] if own else manual.get("private_repos", 0),
+        "contrib_total": total,
+        "contrib_private": private,
+        "contrib_public": total - private,
+        "source": "own token" if own else "workflow token",
+    }
+    print("split:", json.dumps(split))
+    return split
 
 
 def fetch_contributions():
