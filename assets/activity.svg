@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-label="GitHub contributions per month over the last year">
+
+<style>
+  .bg { fill: #ffffff; stroke: #d0d7de; }
+  .t1 { fill: #1f2328; font: 600 18px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .t2 { fill: #1f2328; font: 500 13px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mut { fill: #59636e; font: 400 12px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .num { fill: #1f2328; font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .add { fill: #1a7f37; }
+  .del { fill: #cf222e; }
+  .bar { fill: #0969da; }
+  .track { fill: #eff2f5; }
+  .pill-m { fill: #8250df; }
+  .pill-o { fill: #1a7f37; }
+  .num-in { fill: #ffffff; font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .pill-t { fill: #ffffff; font: 600 11px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #30363d; }
+    .t1, .t2, .num { fill: #e6edf3; }
+    .mut { fill: #9198a1; }
+    .add { fill: #3fb950; }
+    .del { fill: #f85149; }
+    .bar { fill: #4493f8; }
+    .track { fill: #21262d; }
+  }
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow 1.2s ease-out both; }
+  .fade { animation: fade 0.8s ease-out both; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .grow, .fade { animation: none; } }
+</style>
+
+<style>.axis { stroke: #d0d7de; } .big { fill: #1f2328; font: 600 32px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; } .bar-v { transform-box: fill-box; transform-origin: center bottom; animation: rise 1s cubic-bezier(.2,.8,.2,1) both; } @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } } @media (prefers-color-scheme: dark) { .big { fill: #e6edf3; } .axis { stroke: #30363d; } } @media (prefers-reduced-motion: reduce) { .bar-v { animation: none; } }</style>
+<rect class="bg" x="0.5" y="0.5" width="839" height="299" rx="10"/>
+<text class="t1" x="24" y="38">Contributions on GitHub, month by month</text>
+<g class="fade" style="animation-delay:0.20s"><text class="big" x="24" y="100">299</text><text class="mut" x="24" y="118">in the last 12 months</text></g>
+<g class="fade" style="animation-delay:0.55s"><text class="big" x="24" y="166">114</text><text class="mut" x="24" y="184">in the last 30 days</text></g>
+<g class="fade" style="animation-delay:0.90s"><text class="big" x="24" y="232">118</text><text class="mut" x="24" y="250">in Nov 2026, the busiest month</text></g>
+<line class="axis" x1="300" y1="234" x2="810" y2="234"/>
+<rect class="bar bar-v" style="animation-delay:0.30s" x="307.5" y="220.4" width="24.3" height="13.6" rx="4"/>
+<text class="num fade" style="animation-delay:0.90s" x="319.6" y="214.4" text-anchor="middle">10</text>
+<text class="mut" x="319.6" y="252" text-anchor="middle">Dec</text>
+<rect class="bar bar-v" style="animation-delay:0.42s" x="346.7" y="219.1" width="24.3" height="14.9" rx="4"/>
+<text class="num fade" style="animation-delay:1.02s" x="358.8" y="213.1" text-anchor="middle">11</text>
+<text class="mut" x="358.8" y="252" text-anchor="middle">Jan</text>
+<rect class="bar bar-v" style="animation-delay:0.54s" x="385.9" y="227.2" width="24.3" height="6.8" rx="4"/>
+<text class="num fade" style="animation-delay:1.14s" x="398.1" y="221.2" text-anchor="middle">5</text>
+<text class="mut" x="398.1" y="252" text-anchor="middle">Feb</text>
+<rect class="bar bar-v" style="animation-delay:0.66s" x="425.1" y="212.3" width="24.3" height="21.7" rx="4"/>
+<text class="num fade" style="animation-delay:1.26s" x="437.3" y="206.3" text-anchor="middle">16</text>
+<text class="mut" x="437.3" y="252" text-anchor="middle">Mar</text>
+<rect class="bar bar-v" style="animation-delay:0.78s" x="464.4" y="228.6" width="24.3" height="5.4" rx="4"/>
+<text class="num fade" style="animation-delay:1.38s" x="476.5" y="222.6" text-anchor="middle">4</text>
+<text class="mut" x="476.5" y="252" text-anchor="middle">Apr</text>
+<rect class="bar bar-v" style="animation-delay:0.90s" x="503.6" y="221.8" width="24.3" height="12.2" rx="4"/>
+<text class="num fade" style="animation-delay:1.50s" x="515.8" y="215.8" text-anchor="middle">9</text>
+<text class="mut" x="515.8" y="252" text-anchor="middle">May</text>
+<rect class="bar bar-v" style="animation-delay:1.02s" x="542.8" y="221.8" width="24.3" height="12.2" rx="4"/>
+<text class="num fade" style="animation-delay:1.62s" x="555.0" y="215.8" text-anchor="middle">9</text>
+<text class="mut" x="555.0" y="252" text-anchor="middle">Jun</text>
+<rect class="bar bar-v" style="animation-delay:1.14s" x="582.1" y="225.9" width="24.3" height="8.1" rx="4"/>
+<text class="num fade" style="animation-delay:1.74s" x="594.2" y="219.9" text-anchor="middle">6</text>
+<text class="mut" x="594.2" y="252" text-anchor="middle">Jul</text>
+<rect class="bar bar-v" style="animation-delay:1.26s" x="621.3" y="177.1" width="24.3" height="56.9" rx="4"/>
+<text class="num fade" style="animation-delay:1.86s" x="633.5" y="171.1" text-anchor="middle">42</text>
+<text class="mut" x="633.5" y="252" text-anchor="middle">Aug</text>
+<rect class="bar bar-v" style="animation-delay:1.38s" x="660.5" y="216.4" width="24.3" height="17.6" rx="4"/>
+<text class="num fade" style="animation-delay:1.98s" x="672.7" y="210.4" text-anchor="middle">13</text>
+<text class="mut" x="672.7" y="252" text-anchor="middle">Sep</text>
+<rect class="bar bar-v" style="animation-delay:1.50s" x="699.8" y="163.5" width="24.3" height="70.5" rx="4"/>
+<text class="num fade" style="animation-delay:2.10s" x="711.9" y="157.5" text-anchor="middle">52</text>
+<text class="mut" x="711.9" y="252" text-anchor="middle">Oct</text>
+<rect class="add bar-v" style="animation-delay:1.62s" x="739.0" y="74.0" width="24.3" height="160.0" rx="4"/>
+<text class="num fade" style="animation-delay:2.22s" x="751.2" y="68.0" text-anchor="middle">118</text>
+<text class="mut" x="751.2" y="252" text-anchor="middle">Nov</text>
+<rect class="bar bar-v" style="animation-delay:1.74s" x="778.2" y="228.6" width="24.3" height="5.4" rx="4"/>
+<text class="num fade" style="animation-delay:2.34s" x="790.4" y="222.6" text-anchor="middle">4</text>
+<text class="mut" x="790.4" y="252" text-anchor="middle">Dec</text>
+<text class="mut" x="810" y="284" text-anchor="end">Public contribution calendar, Dec 2026 so far · updated 2026-12-02</text>
+</svg>

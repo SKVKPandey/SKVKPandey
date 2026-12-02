@@ -66,17 +66,14 @@ flowchart LR
 ### 📊 Activity
 
 <p align="center">
-  <img src="assets/languages.svg" alt="My public repositories by main language" width="100%"/>
+  <img src="assets/activity.svg" alt="My GitHub contributions per month over the last year" width="100%"/>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SKVKPandey/SKVKPandey/output/snake-dark.svg"/>
-    <img alt="My GitHub contribution graph, animated" src="https://raw.githubusercontent.com/SKVKPandey/SKVKPandey/output/snake.svg" width="100%"/>
-  </picture>
+  <img src="assets/languages.svg" alt="My public repositories by main language" width="100%"/>
 </p>
 
-<sub>The cards and the contribution animation are rebuilt every week by a GitHub Action in this repo.</sub>
+<sub>These cards are rebuilt every week by a GitHub Action in this repo.</sub>
 
 ### 🤝 Working with me
 

@@ -83,7 +83,39 @@ def fetch_live():
             continue
         k = r["language"] or "Other"
         langs[k] = langs.get(k, 0) + 1
-    return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "prs": prs, "languages": langs}
+    return {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "prs": prs, "languages": langs, "contributions": fetch_contributions()}
+
+
+def fetch_contributions():
+    req = urllib.request.Request(f"https://github.com/users/{USER}/contributions", headers={"User-Agent": USER})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        html = r.read().decode("utf-8", "replace")
+    tips = {}
+    for m in re.finditer(r'<tool-tip[^>]*\bfor="([^"]+)"[^>]*>(.*?)</tool-tip>', html, re.S):
+        tips[m.group(1)] = m.group(2).strip()
+    days = []
+    for m in re.finditer(r'<td[^>]*ContributionCalendar-day[^>]*>', html):
+        tag = m.group(0)
+        date = re.search(r'data-date="([\d-]+)"', tag)
+        tid = re.search(r'\bid="([^"]+)"', tag)
+        if not date or not tid:
+            continue
+        tip = tips.get(tid.group(1), "")
+        n = re.match(r"(\d+|No) contribution", tip)
+        days.append((date.group(1), 0 if not n or n.group(1) == "No" else int(n.group(1))))
+    days.sort()
+    if not days:
+        raise RuntimeError("contribution calendar not found")
+    last = datetime.fromisoformat(days[-1][0])
+    months = {}
+    for d, c in days:
+        months[d[:7]] = months.get(d[:7], 0) + c
+    keys = sorted(months)[-13:]
+    return {
+        "total": sum(c for _, c in days),
+        "last30": sum(c for d, c in days if (last - datetime.fromisoformat(d)).days < 30),
+        "months": [[k, months[k]] for k in keys],
+    }
 
 
 def hours(a, b):
@@ -156,6 +188,40 @@ def languages_svg(data):
     return "\n".join(parts)
 
 
+def activity_svg(data):
+    c = data["contributions"]
+    months = c["months"]
+    w, h = 840, 300
+    cx, cy, cw, ch = 300, 74, 510, 160
+    mx = max([v for _, v in months] + [1])
+    n = len(months)
+    slot = cw / n
+    bw = min(26, slot * 0.62)
+    best = max(months, key=lambda kv: kv[1])
+    name = lambda k: datetime.strptime(k, "%Y-%m").strftime("%b")
+    long = lambda k: datetime.strptime(k, "%Y-%m").strftime("%b %Y")
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="GitHub contributions per month over the last year">', STYLE,
+             '<style>.axis { stroke: #d0d7de; } .big { fill: #1f2328; font: 600 32px -apple-system, \'Segoe UI\', Helvetica, Arial, sans-serif; } .bar-v { transform-box: fill-box; transform-origin: center bottom; animation: rise 1s cubic-bezier(.2,.8,.2,1) both; } @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } } @media (prefers-color-scheme: dark) { .big { fill: #e6edf3; } .axis { stroke: #30363d; } } @media (prefers-reduced-motion: reduce) { .bar-v { animation: none; } }</style>',
+             f'<rect class="bg" x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="10"/>',
+             '<text class="t1" x="24" y="38">Contributions on GitHub, month by month</text>']
+    stats = [(f'{c["total"]:,}', "in the last 12 months"), (f'{c["last30"]:,}', "in the last 30 days"), (f'{best[1]:,}', f"in {long(best[0])}, the busiest month")]
+    for i, (big, small) in enumerate(stats):
+        y = 100 + i * 66
+        parts.append(f'<g class="fade" style="animation-delay:{0.2 + i * 0.35:.2f}s"><text class="big" x="24" y="{y}">{big}</text><text class="mut" x="24" y="{y + 18}">{escape(small)}</text></g>')
+    parts.append(f'<line class="axis" x1="{cx}" y1="{cy + ch}" x2="{cx + cw}" y2="{cy + ch}"/>')
+    for i, (k, v) in enumerate(months):
+        x = cx + i * slot + (slot - bw) / 2
+        bh = max(2, ch * v / mx)
+        d = 0.3 + i * 0.12
+        cls = "bar" if k != best[0] else "add"
+        parts.append(f'<rect class="{cls} bar-v" style="animation-delay:{d:.2f}s" x="{x:.1f}" y="{cy + ch - bh:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="4"/>')
+        parts.append(f'<text class="num fade" style="animation-delay:{d + 0.6:.2f}s" x="{x + bw / 2:.1f}" y="{cy + ch - bh - 6:.1f}" text-anchor="middle">{v}</text>')
+        parts.append(f'<text class="mut" x="{x + bw / 2:.1f}" y="{cy + ch + 18}" text-anchor="middle">{name(k)}</text>')
+    parts.append(f'<text class="mut" x="{cx + cw}" y="{h - 16}" text-anchor="end">Public contribution calendar, {long(months[-1][0])} so far · updated {data["generated"]}</text>')
+    parts.append('</svg>')
+    return "\n".join(parts)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--snapshot")
@@ -166,11 +232,14 @@ def main():
     else:
         data = fetch_live()
     os.makedirs(OUT, exist_ok=True)
-    for name, svg in (("open-source.svg", open_source_svg(data)), ("languages.svg", languages_svg(data))):
+    cards = [("open-source.svg", open_source_svg(data)), ("languages.svg", languages_svg(data))]
+    if data.get("contributions"):
+        cards.append(("activity.svg", activity_svg(data)))
+    for name, svg in cards:
         path = os.path.join(OUT, name)
         old = open(path).read() if os.path.exists(path) else None
         # Keep the date line from causing a change when nothing else did.
-        strip = lambda s: re.sub(r"Updated \d{4}-\d{2}-\d{2}", "", s or "")
+        strip = lambda s: re.sub(r"[Uu]pdated \d{4}-\d{2}-\d{2}", "", s or "")
         if old is not None and strip(old) == strip(svg):
             continue
         with open(path, "w") as f:
