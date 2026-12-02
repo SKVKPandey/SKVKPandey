@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <sub>Full name: Shashank Kashyap Vijay Kumar Pandey · also known as SKVK Pandey</sub><br/><br/>
+  Full name: <b>Shashank Kashyap Vijay Kumar Pandey</b> · also known as SKVK Pandey<br/><br/>
   <b>Founder & full-stack developer</b> · I build SaaS products, web platforms and applied AI and geospatial tools, and contribute to <a href="https://github.com/apache/fineract">Apache Fineract</a>.<br/>
   Founder of <a href="https://ansatzalgo.com">AnsatzAlgo Technologies</a>, which runs <a href="https://anzato.com">Anzato</a> (IT services) and <a href="https://viewlo.in">Viewlo</a> · BS Data Science @ IIT Madras · Delhi, India
 </p>
